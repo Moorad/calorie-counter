@@ -1,0 +1,1 @@
+ALTER TABLE "products" RENAME COLUMN "quantityUnit" TO "quantity_unit";

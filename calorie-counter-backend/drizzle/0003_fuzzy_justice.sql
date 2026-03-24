@@ -1,0 +1,1 @@
+ALTER TABLE "products" ALTER COLUMN "kcal_100g" DROP NOT NULL;

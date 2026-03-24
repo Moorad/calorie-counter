@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+vars:
+  GREETING: Hello, world!
+
+tasks:
+  default:
+    desc: Print a greeting message
+    cmds:
+      - echo "{{.GREETING}}"
+    silent: true
+  db:generate:
+    desc: Generate a DB migration
+    dir: ./calorie-counter-backend
+    cmds:
+      - pnpm db:generate
+  db:migrate:
+    desc: Apply DB migrations
+    dir: ./calorie-counter-backend
+    cmds:
+      - pnpm db:migrate
+  dev:services:
+    desc: Run dev side services such as DB
+    cmds:
+      - docker compose up
+  dev:frontend:ios:
+    desc: Run frontend (expo IOS) in dev mode
+    dir: ./calorie-counter-app
+    cmds:
+      - pnpm ios
+  dev:backend:
+    desc: Run backend (hono) in dev mode
+    dir: ./calorie-counter-backend
+    cmds:
+      - pnpm dev
+  dev:
+    desc: Run all applications in dev mode
+    cmds:
+      - task --parallel dev:backend dev:frontend:ios
+    interactive: true
